@@ -1,21 +1,18 @@
 # Bona Pilcha · Stock y caja
 
-App web de una sola página (HTML, CSS y JS, sin build) para manejar stock, ventas, caja por turnos, gastos y empleados.
+App de stock y caja en un solo archivo (`index.html`), sin build ni dependencias.
 
-- Los datos se guardan en el navegador (localStorage).
-- Opcional: sincronización en la nube con Firebase Realtime Database, que se configura desde **Ajustes** dentro de la app.
-- Descargá respaldos con regularidad desde **Ajustes → Descargar respaldo**.
+## Subir a GitHub
+1. Crear un repositorio nuevo (privado recomendado) en github.com.
+2. Subir `index.html`, `vercel.json`, `.gitignore` y `README.md`.
 
-## Estructura
+## Desplegar en Vercel
+1. En vercel.com: Add New → Project → importar el repositorio.
+2. Framework Preset: **Other**. Dejar Build Command y Output Directory vacíos.
+3. Deploy. Cada cambio que se suba a `main` se publica solo.
 
-```
-index.html   → toda la app
-vercel.json  → configuración de Vercel
-```
-
-## Publicar en Vercel
-
-1. Subí esta carpeta a un repositorio de GitHub.
-2. En vercel.com → **Add New… → Project** → importá el repositorio.
-3. Framework Preset: **Other**. Dejá vacíos Build Command y Output Directory.
-4. **Deploy**. Cada `git push` a `main` publica una nueva versión.
+## Importante
+- Los datos locales se guardan en el navegador, atados al dominio. Usar siempre el mismo dominio (idealmente uno propio) para no perderlos.
+- Antes de actualizar `index.html`, descargar un respaldo en Ajustes → Descargar respaldo.
+- Nunca subir archivos `respaldo-*.json` al repositorio (tienen ventas y costos): ya están en `.gitignore`.
+- Firebase: con reglas abiertas cualquiera con la URL puede leer y escribir. Para producción usar el modo con correo y contraseña.
