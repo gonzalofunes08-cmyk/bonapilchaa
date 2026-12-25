@@ -2,17 +2,13 @@
 
 App de stock y caja en un solo archivo (`index.html`), sin build ni dependencias.
 
-## Subir a GitHub
-1. Crear un repositorio nuevo (privado recomendado) en github.com.
-2. Subir `index.html`, `vercel.json`, `.gitignore` y `README.md`.
-
-## Desplegar en Vercel
-1. En vercel.com: Add New → Project → importar el repositorio.
-2. Framework Preset: **Other**. Dejar Build Command y Output Directory vacíos.
-3. Deploy. Cada cambio que se suba a `main` se publica solo.
+## Desplegar
+1. Subir estos archivos a un repositorio de GitHub (privado recomendado).
+2. En vercel.com: Add New → Project → importar el repositorio.
+3. Framework Preset: Other. Build Command y Output Directory vacíos. Deploy.
 
 ## Importante
-- Los datos locales se guardan en el navegador, atados al dominio. Usar siempre el mismo dominio (idealmente uno propio) para no perderlos.
-- Antes de actualizar `index.html`, descargar un respaldo en Ajustes → Descargar respaldo.
-- Nunca subir archivos `respaldo-*.json` al repositorio (tienen ventas y costos): ya están en `.gitignore`.
-- Firebase: con reglas abiertas cualquiera con la URL puede leer y escribir. Para producción usar el modo con correo y contraseña.
+- Los datos locales viven en el navegador, atados al dominio: usar siempre el mismo.
+- Antes de actualizar `index.html`, descargar un respaldo en Ajustes.
+- No subir archivos `respaldo-*.json` al repositorio.
+- Con reglas abiertas en Firebase, cualquiera con la URL puede leer y escribir.
